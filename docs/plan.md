@@ -2,7 +2,7 @@
 
 a 2D N-body sandbox for exploring gravitational interaction, orbits and numerical integration. users create bodies, adjust their initial conditions, and discover stable and unstable systems, with the energy drift and stability diagnostics in view. the simulation runs in C++20, compiled to WebAssembly for the browser and natively for tests and benchmarks, with no server. it is planned for `gravity.eigenomar.com`.
 
-nothing is built yet. this plan holds the bootstrap (B1), the MVP (M1–M5) phase 2 (L1–L6), the adoption of the ecosystem's standards (DOC1, SCM1), and the shared decisions they rely on. the gravity engine is the third of three C++ labs, after `pathfinding_playground` and `signal_lab`, each in its own repository. it reuses the pathfinding playground's bootstrap approach, not its code. work across the three, such as their release order or a library they might later share, is coordinated in the ecosystem, not planned here.
+nothing is built yet. this plan holds the bootstrap (B4), the MVP (M17–M21) phase 2 (L25–L30), the adoption of the ecosystem's standards (DOC10, SCM10), and the shared decisions they rely on. the gravity engine is the third of three C++ labs, after `pathfinding_playground` and `signal_lab`, each in its own repository. it reuses the pathfinding playground's bootstrap approach, not its code. work across the three, such as their release order or a library they might later share, is coordinated in the ecosystem, not planned here.
 
 ## how this plan works
 
@@ -49,42 +49,42 @@ the three C++ labs share their constraints, stack, architecture and definition o
 - **limits:** inputs are bounded and invalid parameters handled, so no scenario can freeze the tab.
 - **threads:** single-threaded at first, with a standard Web Worker for long computation if needed; C++ pthreads aren't a baseline.
 - **metrics:** performance is measurable, here as execution time, simulation steps and energy drift.
-- **portability:** it builds, runs and tests on Windows and Linux. there is no code yet; B1's CI on `ubuntu-latest` covers Linux from then on.
+- **portability:** it builds, runs and tests on Windows and Linux. there is no code yet; B4's CI on `ubuntu-latest` covers Linux from then on.
 - **the stack:** CMake, Emscripten and GoogleTest with CTest for the engine; React, TypeScript and Vite with Canvas 2D for the app, WebGL2 only if profiling justifies it, tested with Vitest and Playwright; clang-format, clang-tidy, compiler warnings and sanitizers in native CI; GitHub Actions for CI and deploys; Cloudflare Workers static assets on its own subdomain for hosting.
 - **dependencies:** few and pinned, through one dependency-management method chosen when implementation starts, such as CMake's `FetchContent` at pinned revisions, and no heavyweight simulation framework.
 - **the architecture:** a React and TypeScript UI, over a typed Wasm adapter (input validation and conversion, batched snapshots or events, the module's lifecycle and errors), over a WebAssembly module of the C++20 engine, which a native test and benchmark executable also builds.
 - **the layout:** the suggested one, with `cpp/` (include, src, bindings, tests), `web/`, `benchmarks/`, `docs/`, `CMakeLists.txt`, `CMakePresets.json`, `wrangler.jsonc` and `.github/workflows/` beside `CLAUDE.md`, `project.yaml`, `README.md`, `LICENSE` and `.gitattributes`.
 - **no shared library yet:** common code is extracted only once at least two labs need it.
-- **done:** each public release meets SD3's definition of done, which [M5](#m5)'s done-when cites.
+- **done:** each public release meets SD3's definition of done, which [M21](#m21)'s done-when cites.
 
-every app under eigenomar.com shows the same tab icon, eigenomar.com's lambda with its two colors swapped, a light-blue tile and a near-black lambda: shared decision SD5. [B1](#b1)'s shell takes it, so the lab is never deployed without it.
+every app under eigenomar.com shows the same tab icon, eigenomar.com's lambda with its two colors swapped, a light-blue tile and a near-black lambda: shared decision SD5. [B4](#b4)'s shell takes it, so the lab is never deployed without it.
 
 ## index
 
 | ticket | title | size | needs | status |
 | --- | --- | --- | --- | --- |
-| [B1](#b1) | bootstrap: native, WebAssembly and web, built and deployed from GitHub Actions | l | none | todo |
-| [M1](#m1) | vector and body model, units, pairwise gravitational force, unit tests | s | B1 | todo |
-| [M2](#m2) | fixed-step leapfrog integration, diagnostics and snapshots | m | M1 | todo |
-| [M3](#m3) | presets, body editing, trajectories, zoom and controls | l | M2 | todo |
-| [M4](#m4) | numeric safeguards, timestep and body-count limits, benchmark | m | M3 | todo |
-| [M5](#m5) | release: deployment, explanation of numerical tradeoffs, and README | m | M4 | todo |
-| [L1](#l1) | selectable integrators, with stability comparisons | m | M5 | todo |
-| [L2](#l2) | collision detection and optional body merging | m | M5 | todo |
-| [L3](#l3) | Barnes-Hut, an approximate accelerated solver for larger systems | l | M5 | todo |
-| [L4](#l4) | orbital elements, barycenters and further diagnostics | m | M5 | todo |
-| [L5](#l5) | high-density rendering, saved scenes and shareable configuration links | l | M5 | todo |
-| [L6](#l6) | optional 3D mode | tbd | L1–L5 | todo |
-| [DOC1](#doc1) | the lab's documents | tbd | `meta-eigenomar` ST1 | todo |
-| [SCM1](#scm1) | the ecosystem's SCM strategy | tbd | `meta-eigenomar` ST2 | todo |
+| [B4](#b4) | bootstrap: native, WebAssembly and web, built and deployed from GitHub Actions | l | none | todo |
+| [M17](#m17) | vector and body model, units, pairwise gravitational force, unit tests | s | B4 | todo |
+| [M18](#m18) | fixed-step leapfrog integration, diagnostics and snapshots | m | M17 | todo |
+| [M19](#m19) | presets, body editing, trajectories, zoom and controls | l | M18 | todo |
+| [M20](#m20) | numeric safeguards, timestep and body-count limits, benchmark | m | M19 | todo |
+| [M21](#m21) | release: deployment, explanation of numerical tradeoffs, and README | m | M20 | todo |
+| [L25](#l25) | selectable integrators, with stability comparisons | m | M21 | todo |
+| [L26](#l26) | collision detection and optional body merging | m | M21 | todo |
+| [L27](#l27) | Barnes-Hut, an approximate accelerated solver for larger systems | l | M21 | todo |
+| [L28](#l28) | orbital elements, barycenters and further diagnostics | m | M21 | todo |
+| [L29](#l29) | high-density rendering, saved scenes and shareable configuration links | l | M21 | todo |
+| [L30](#l30) | optional 3D mode | tbd | L25–L29 | todo |
+| [DOC10](#doc10) | the lab's documents | tbd | `meta-eigenomar` ST1 | todo |
+| [SCM10](#scm10) | the ecosystem's SCM strategy | tbd | `meta-eigenomar` ST2 | todo |
 
 ## bootstrap
 
 the builds, checks and deploy every later ticket uses, set up once in this repository. the pathfinding playground's bootstrap, `pathfinding_playground` B1, works out the approach for all three labs: this ticket reuses that approach and the lessons in its result, not its code, so nothing here depends on that repository.
 
-<a id="b1"></a>
+<a id="b4"></a>
 
-### B1 · bootstrap: native, WebAssembly and web, built and deployed from GitHub Actions
+### B4 · bootstrap: native, WebAssembly and web, built and deployed from GitHub Actions
 
 - **do:** the checklist below, following `pathfinding_playground` B1's approach. this ticket adds the repository's first code, its CI and its deploy.
   - **portability:** `CMakePresets.json` has native presets for Windows (MSVC or clang-cl) and Linux (GCC or Clang), and a WebAssembly preset through Emscripten. Emscripten comes from `emsdk`, which runs on Windows natively. no build step exists only as a `.sh` or `.ps1` script, and nothing needs WSL. CI runs the native tests, with sanitizers, and the WebAssembly build on `ubuntu-latest`.
@@ -105,7 +105,7 @@ the builds, checks and deploy every later ticket uses, set up once in this repos
 
 ## MVP
 
-stage 3 of the labs' workflow: one polished, bounded release at `gravity.eigenomar.com`. the force model, the integrator and their tests come before the interface, so M1 and M2 come before M3. the MVP's acceptance criteria are spread over M1–M5's done-whens, each in the ticket that delivers it, and M5 releases the MVP once they all hold.
+stage 3 of the labs' workflow: one polished, bounded release at `gravity.eigenomar.com`. the force model, the integrator and their tests come before the interface, so M17 and M18 come before M19. the MVP's acceptance criteria are spread over M17–M21's done-whens, each in the ticket that delivers it, and M21 releases the MVP once they all hold.
 
 **scope:**
 
@@ -141,24 +141,24 @@ energy and momentum diagnostics
 snapshots + camera-independent rendering data
 ```
 
-<a id="m1"></a>
+<a id="m17"></a>
 
-### M1 · vector and body model, units, pairwise gravitational force, unit tests
+### M17 · vector and body model, units, pairwise gravitational force, unit tests
 
 - **do:** the 2D vector type and the body model, each body with a mass, a position and a velocity, in double precision; the documented unit system and gravitational constant, physical SI or normalized simulation units, with defaults chosen for exploration; and the Newtonian pairwise gravitational force, the O(N²) calculation, with an optional softening parameter whose behavior when bodies overlap is defined and documented. collisions and merging are off.
-- **needs:** B1.
+- **needs:** B4.
 - **done when:**
   - the force between two bodies matches independently computed reference cases within a tolerance the test states.
   - for every pair, the force on one body is equal and opposite to the force on the other, and a test checks it over a seeded set of bodies.
   - with softening on, two overlapping or coincident bodies give a finite force as documented, and with softening off the case is defined and documented, and tests check both.
   - the unit system and the gravitational constant are documented in the engine's interface, and a mass that isn't positive or a non-finite position or velocity is rejected with an error.
 
-<a id="m2"></a>
+<a id="m18"></a>
 
-### M2 · fixed-step leapfrog integration, diagnostics and snapshots
+### M18 · fixed-step leapfrog integration, diagnostics and snapshots
 
 - **do:** the velocity-Verlet / leapfrog integrator and the fixed-step world simulation: a fixed `dt`, independent of any frame rate, and a bounded number of steps per call. the diagnostics: time elapsed, number of bodies, total energy, total momentum and relative energy drift where meaningful. each step yields a rendering-neutral snapshot in camera-independent coordinates: the bodies' positions, velocities and masses, and the diagnostics.
-- **needs:** M1.
+- **needs:** M17.
 - **done when:**
   - the two-body and symmetric baseline cases behave plausibly for documented settings: a circular-ish two-body orbit stays near its radius and period over a long run, and a symmetric configuration keeps its symmetry, within tolerances the tests state.
   - with softening off and no external forces, total momentum is conserved to within a tolerance the test states.
@@ -166,12 +166,12 @@ snapshots + camera-independent rendering data
   - the same build, initial state, timestep and seed give identical snapshots, and stepping one step at a time gives the same state as running the same number of steps at once, and tests check both.
   - a call never runs more than its bounded number of steps, whatever it is asked for.
 
-<a id="m3"></a>
+<a id="m19"></a>
 
-### M3 · presets, body editing, trajectories, zoom and controls
+### M19 · presets, body editing, trajectories, zoom and controls
 
-- **do:** the MVP's scope in the app, on B1's shell: the initial-condition presets, a two-body circular-ish orbit, an eccentric orbit, a three-body interaction and a seeded multi-body system; adding, moving and removing bodies, with their mass, position and initial velocity; real-time trajectories with adjustable trail length and fading; the controls, play, pause, step, reset and simulation speed; camera zoom and pan; the softening toggle, with a visible explanation of its physical and numerical consequence; the diagnostics panel; and the bodies' velocities drawn so orbits read without knowledge of orbital mechanics. the engine's Embind interface hands the app M2's snapshots in batches, through B1's typed adapter, and the app renders a converted snapshot, never the engine's own state.
-- **needs:** M2.
+- **do:** the MVP's scope in the app, on B4's shell: the initial-condition presets, a two-body circular-ish orbit, an eccentric orbit, a three-body interaction and a seeded multi-body system; adding, moving and removing bodies, with their mass, position and initial velocity; real-time trajectories with adjustable trail length and fading; the controls, play, pause, step, reset and simulation speed; camera zoom and pan; the softening toggle, with a visible explanation of its physical and numerical consequence; the diagnostics panel; and the bodies' velocities drawn so orbits read without knowledge of orbital mechanics. the engine's Embind interface hands the app M18's snapshots in batches, through B4's typed adapter, and the app renders a converted snapshot, never the engine's own state.
+- **needs:** M18.
 - **done when:**
   - each preset loads deterministically, the seeded one with its seed, and reset returns it to its original state, and tests check both.
   - paused and single-step modes give consistent, inspectable results: each step advances by exactly one fixed `dt`, and the diagnostics shown match the engine's snapshot.
@@ -181,24 +181,24 @@ snapshots + camera-independent rendering data
   - snapshots cross the Wasm boundary in batches, never one call per body, the native and WebAssembly builds pass the same correctness fixtures, and invalid input comes back through the adapter as a typed error, not a crash.
   - the footer's `eigenomar.com` button opens `https://eigenomar.com` in a new tab, so an edited scene survives.
 
-<a id="m4"></a>
+<a id="m20"></a>
 
-### M4 · numeric safeguards, timestep and body-count limits, benchmark
+### M20 · numeric safeguards, timestep and body-count limits, benchmark
 
 - **do:** the numeric health checks, detecting non-finite positions or velocities, impossible parameter values and runaway scenarios, each surfaced in the app rather than silently corrected; the limits on `dt`, simulation speed, steps per render frame and body count; and a benchmark of the engine's step time, natively and in WebAssembly, measured apart from Canvas drawing, that sets the documented body-count target. higher counts are profiled before being enabled, and a Web Worker is used only if the steps can't finish within the frame budget.
-- **needs:** M3.
+- **needs:** M19.
 - **done when:**
   - no input, preset or edited scene can start an unbounded compute loop: steps per render frame are capped, and a test checks the cap at the highest simulation speed.
   - a non-finite position or velocity, an impossible parameter or a runaway scenario is detected, the simulation pauses or stops with a visible explanation, and tests check each case.
   - close encounters that raise the energy drift are shown in the diagnostics, not hidden.
   - the benchmark runs from the repository with documented conditions, and its results set a documented default body-count target, between 20 and 100 as suggested; counts above it stay disabled until profiled.
 
-<a id="m5"></a>
+<a id="m21"></a>
 
-### M5 · release: deployment, explanation of numerical tradeoffs, and README
+### M21 · release: deployment, explanation of numerical tradeoffs, and README
 
-- **do:** the MVP's validation on the deployed build, the explanation of its numerical tradeoffs in the app, an accessibility pass, the app's tests, the MVP's deployment at `gravity.eigenomar.com` through B1's pipeline, and the README.
-- **needs:** M4.
+- **do:** the MVP's validation on the deployed build, the explanation of its numerical tradeoffs in the app, an accessibility pass, the app's tests, the MVP's deployment at `gravity.eigenomar.com` through B4's pipeline, and the README.
+- **needs:** M20.
 - **done when:**
   - shared decision SD3's definition of done for each public release holds for everything this repository delivers. its items that other repositories deliver once the demo is live, the site's software entry among them, follow this ticket.
   - the deployed demo, the public README and the source link work without a backend.
@@ -206,82 +206,83 @@ snapshots + camera-independent rendering data
   - the public app explains its chosen integrator, timestep, units, softening and limitations, including that its defaults are chosen for exploration and that determinism holds for the same build, initial state, timestep and seed, not bitwise across every browser or CPU.
   - every control works by keyboard, the layout has a working mobile fallback, and a reduced-motion preference stops nonessential animation.
   - Vitest covers the app's logic and a Playwright smoke test the deployed build, both in CI.
-  - M1–M4's done-whens hold on the deployed build.
+  - M17–M20's done-whens hold on the deployed build.
 
 ## phase 2
 
-not MVP. it starts once the MVP is released ([M5](#m5)): accelerated N-body solvers and 3D are later work by design. each ticket uses the MVP's engine, snapshots and diagnostics where it can.
+not MVP. it starts once the MVP is released ([M21](#m21)): accelerated N-body solvers and 3D are later work by design. each ticket uses the MVP's engine, snapshots and diagnostics where it can.
 
-<a id="l1"></a>
+<a id="l25"></a>
 
-### L1 · selectable integrators, with stability comparisons
+### L25 · selectable integrators, with stability comparisons
 
 - **do:** selectable integrators (Euler, RK4, leapfrog), with explicit stability comparisons.
-- **needs:** M5.
+- **needs:** M21.
 - **done when:** each integrator matches reference cases within a stated tolerance, tests compare their energy drift on the same stable scenario and seed, and the app runs them side by side on one scene and explains the difference.
 
-<a id="l2"></a>
+<a id="l26"></a>
 
-### L2 · collision detection and optional body merging
+### L26 · collision detection and optional body merging
 
 - **do:** collision detection and optional body merging, still off by default.
-- **needs:** M5.
+- **needs:** M21.
 - **done when:** tests check that a collision is detected at the expected step and that a merge conserves mass and momentum. the app documents the collision rule and how it interacts with softening.
 
-<a id="l3"></a>
+<a id="l27"></a>
 
-### L3 · Barnes-Hut, an approximate accelerated solver for larger systems
+### L27 · Barnes-Hut, an approximate accelerated solver for larger systems
 
 - **do:** an approximate accelerated solver such as **Barnes-Hut** for larger systems, beside the exact O(N²) one.
-- **needs:** M5.
+- **needs:** M21.
 - **done when:** tests check its forces against the exact solver within an error the test states for its opening angle, the benchmark measures both natively and in WebAssembly under documented conditions, and higher body counts are enabled only up to what that measurement supports. the app says the solver is approximate.
 
-<a id="l4"></a>
+<a id="l28"></a>
 
-### L4 · orbital elements, barycenters and further diagnostics
+### L28 · orbital elements, barycenters and further diagnostics
 
 - **do:** orbital elements, barycenters, and additional scientific diagnostics.
-- **needs:** M5.
+- **needs:** M21.
 - **done when:** tests check the orbital elements and the barycenter of known two-body cases, and the app shows them with their units and the conditions under which they are meaningful.
 
-<a id="l5"></a>
+<a id="l29"></a>
 
-### L5 · high-density rendering, saved scenes and shareable configuration links
+### L29 · high-density rendering, saved scenes and shareable configuration links
 
 - **do:** high-density rendering, custom saved scenes, and shareable configuration links.
-- **needs:** M5.
+- **needs:** M21.
 - **done when:** a saved scene or a shared link restores the same initial state, timestep and seed, and a test checks the round trip. saved scenes stay local, with no account or backend, and dense scenes are profiled before their rendering path is enabled, with WebGL2 only if that profiling justifies it.
 
-<a id="l6"></a>
+<a id="l30"></a>
 
-### L6 · optional 3D mode
+### L30 · optional 3D mode
 
 - **do:** an optional 3D mode, only after the 2D experience is complete.
-- **needs:** L1–L5, as the 2D experience's completion.
+- **needs:** L25–L29, as the 2D experience's completion.
 - **done when:** the 3D mode runs the same engine's tests in three dimensions, keeps every MVP control and diagnostic, and the 2D mode stays the default.
 
 ## ecosystem standards
 
-the ecosystem's contract, in `meta-eigenomar`, is adding two standards that every repository adopts: the documents each one keeps, and how each one manages its source and delivers it. DOC1 and SCM1 adopt them here, each once its standard is designed. until then, their issues stay in the backlog. neither needs B1, and B1 needs neither.
+the ecosystem's contract, in `meta-eigenomar`, is adding two standards that every repository adopts: the documents each one keeps, and how each one manages its source and delivers it. DOC10 and SCM10 adopt them here, each once its standard is designed. until then, their issues stay in the backlog. neither needs B4, and B4 needs neither.
 
-<a id="doc1"></a>
+<a id="doc10"></a>
 
-### DOC1 · the lab's documents
+### DOC10 · the lab's documents
 
-- **do:** write this lab's product vision, architecture, design, testing strategy, and verification and validation (V&V) documents, in the shape the ecosystem's document standard sets. where a file or section already covers one, name it rather than copy it. today the vision is this plan's opening, the architecture and the stack are shared decision SD3's outcomes under [shared decisions](#shared-decisions), the MVP's scope and constraints are under [MVP](#mvp), and [M5](#m5)'s done-when holds the release's checks. `CLAUDE.md` asks B1 to record the layout in `docs/architecture.md` or `CLAUDE.md`, so whichever lands second gives that document its place among the five. written before B1, the documents describe the planned lab, and B1 and the MVP keep them true.
+- **do:** write this lab's product vision, architecture, design, testing strategy, and verification and validation (V&V) documents, in the shape the ecosystem's document standard sets. where a file or section already covers one, name it rather than copy it. today the vision is this plan's opening, the architecture and the stack are shared decision SD3's outcomes under [shared decisions](#shared-decisions), the MVP's scope and constraints are under [MVP](#mvp), and [M21](#m21)'s done-when holds the release's checks. `CLAUDE.md` asks B4 to record the layout in `docs/architecture.md` or `CLAUDE.md`, so whichever lands second gives that document its place among the five. written before B4, the documents describe the planned lab, and B4 and the MVP keep them true.
 - **needs:** the ecosystem's document standard (`meta-eigenomar` ST1).
 - **done when:** each of the five documents exists, or names the file or section that holds it, and follows the standard's outline. `project.yaml` names them under the standard's keys, and the ecosystem's validator passes. nothing in them is confidential, since this repository is public.
 
-<a id="scm1"></a>
+<a id="scm10"></a>
 
-### SCM1 · the ecosystem's SCM strategy
+### SCM10 · the ecosystem's SCM strategy
 
-- **do:** adopt the ecosystem's SCM strategy through its adoption checklist: CI, branching, protection of `main`, versioning and releases, the health report and dependency updates. [B1](#b1) plans CI on GitHub Actions and a deploy on every merge to `main`. if the strategy is ready before B1 starts, B1 follows it and this ticket checks the rest. otherwise this ticket brings B1's workflows in line.
+- **do:** adopt the ecosystem's SCM strategy through its adoption checklist: CI, branching, protection of `main`, versioning and releases, the health report and dependency updates. [B4](#b4) plans CI on GitHub Actions and a deploy on every merge to `main`. if the strategy is ready before B4 starts, B4 follows it and this ticket checks the rest. otherwise this ticket brings B4's workflows in line.
 - **needs:** the ecosystem's SCM strategy (`meta-eigenomar` ST2).
 - **done when:** every item on the checklist is applied here, or recorded here as an exception the strategy allows, with its reason. `project.yaml`'s `delivery` and `CLAUDE.md` say what runs, any workflow passes on `main`, and the ecosystem's validator passes.
 
 ## log
 
+- 2026-11-26 · plan · renamed, since the ecosystem's lanes are numbered across its repositories: B4 from `B1`, M17–M21 from `M1`–`M5`, L25–L30 from `L1`–`L6`, DOC10 from `DOC1` and SCM10 from `SCM1`. their anchors, headings, index rows and issues changed with them, and the log keeps the ids it was written with.
 - 2026-11-20 · B1 · added the ecosystem's tab icon (shared decision SD5) to B1's checklist, at the owner's request, rather than a ticket of its own: the shell B1 builds is the first page the lab deploys. B1's size is unchanged.
 - 2026-11-18 · plan · added DOC1 and SCM1, in two new lanes, at the owner's request: this repository's adoption of the ecosystem's document standard and SCM strategy, which are designed in `meta-eigenomar`. each needs its standard, so its issue waits in the backlog.
 - 2026-11-14 · plan · created by the ecosystem setup session, from the three C++ labs' shared plan, where this lab's part is now a link here. the bootstrap that the labs' plan has this lab reuse from the pathfinding playground became B1, after `pathfinding_playground` B1 as a planning dependency. its section became the MVP's scope and constraints, with stage 3's five steps as M1–M5, and its phase 2 L1–L6, in the same order. the MVP's seven acceptance criteria are in M1–M5's done-whens. the shared constraints and the definition of done are shared decision SD3, and the boundary with the creative coding gallery is shared decision SD4, each cited by its id. `project.yaml` validates, with no CI, releases or deployment until B1, `CLAUDE.md` imports the ecosystem's shared rules, and `.gitattributes` holds `* text=auto eol=lf`. nothing else in the repository changed.

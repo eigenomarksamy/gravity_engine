@@ -2,7 +2,7 @@
 
 a 2D N-body sandbox for exploring gravitational interaction, orbits and numerical integration. users create bodies, adjust their initial conditions, and discover stable and unstable systems, with the energy drift and stability diagnostics in view. the simulation runs in C++20, compiled to WebAssembly for the browser and natively for tests and benchmarks, with no server. it is planned for `gravity.eigenomar.com`.
 
-nothing is built yet. this plan holds the bootstrap (B4), the MVP (M17–M21) phase 2 (L25–L30), the adoption of the ecosystem's standards (DOC10, SCM10), and the shared decisions they rely on. the gravity engine is the third of three C++ labs, after `pathfinding_playground` and `signal_lab`, each in its own repository. it reuses the pathfinding playground's bootstrap approach, not its code. work across the three, such as their release order or a library they might later share, is coordinated in the ecosystem, not planned here.
+nothing is built yet. this plan holds the bootstrap (B4), the MVP (M17–M21) phase 2 (L25–L30), the adoption of the ecosystem's standards (DOC10, SCM10, MIG10), and the shared decisions they rely on. the gravity engine is the third of three C++ labs, after `pathfinding_playground` and `signal_lab`, each in its own repository. it reuses the pathfinding playground's bootstrap approach, not its code. work across the three, such as their release order or a library they might later share, is coordinated in the ecosystem, not planned here.
 
 ## how this plan works
 
@@ -16,6 +16,7 @@ nothing is built yet. this plan holds the bootstrap (B4), the MVP (M17–M21) ph
   | L | phase 2: later work, after the MVP's release |
   | DOC | the lab's documents: vision, architecture, design, testing strategy, and verification and validation |
   | SCM | source control and delivery: CI, branching, protection, releases and versioning |
+  | MIG | the backlog moves into GitHub issues: the cutover to GitHub as its home |
 
 - **each ticket** says what to do, what it needs, and when it is done. its "done when" is its acceptance criteria. a need is a hard need: the ticket starts once it is done. a ticket in another repository is named with that repository, as `pathfinding_playground` B1.
 - **size** is the index's column, on the ecosystem's scale, the same value as the ticket's issue's `Size` in the ecosystem's GitHub Project: xxs takes minutes, xs under an hour, s an hour or two, m about a session, l two or three, xl four to six and xxl more. tbd means an open decision or work not yet planned decides it. a change to one is made to the other in the same session.
@@ -77,6 +78,7 @@ every app under eigenomar.com shows the same tab icon, eigenomar.com's lambda wi
 | [L30](#l30) | optional 3D mode | tbd | L25–L29 | todo |
 | [DOC10](#doc10) | the lab's documents | tbd | `meta-eigenomar` ST1 | todo |
 | [SCM10](#scm10) | the ecosystem's SCM strategy | tbd | `meta-eigenomar` ST2 | todo |
+| [MIG10](#mig10) | the backlog moves into GitHub issues | xs | `meta-eigenomar` ST3 | todo |
 
 ## bootstrap
 
@@ -264,6 +266,8 @@ not MVP. it starts once the MVP is released ([M21](#m21)): accelerated N-body so
 
 the ecosystem's contract, in `meta-eigenomar`, is adding two standards that every repository adopts: the documents each one keeps, and how each one manages its source and delivers it. DOC10 and SCM10 adopt them here, each once its standard is designed. until then, their issues stay in the backlog. neither needs B4, and B4 needs neither.
 
+a third standard, `meta-eigenomar` ST3, makes GitHub's issues the home of every repository's backlog, and its decisions were made on 2026-11-27. MIG10 moves this plan's tickets there, once ST3 is built.
+
 <a id="doc10"></a>
 
 ### DOC10 · the lab's documents
@@ -280,8 +284,17 @@ the ecosystem's contract, in `meta-eigenomar`, is adding two standards that ever
 - **needs:** the ecosystem's SCM strategy (`meta-eigenomar` ST2).
 - **done when:** every item on the checklist is applied here, or recorded here as an exception the strategy allows, with its reason. `project.yaml`'s `delivery` and `CLAUDE.md` say what runs, any workflow passes on `main`, and the ecosystem's validator passes.
 
+<a id="mig10"></a>
+
+### MIG10 · the backlog moves into GitHub issues
+
+- **do:** move this plan's planning to GitHub all at once, following the cutover steps of the ecosystem's standard `meta-eigenomar` ST3. each open ticket's content moves into its issue's body, keeping its id and its issue's `<id>: <title>`. ideas not yet tickets become draft items in the Project with status `idea`, hard needs are blocked-by links, and size, status and priority live only in the Project. done, dropped and moved tickets stay here as a frozen archive, and each open ticket's anchor stays, linking its issue. the [shared decisions](#shared-decisions) and the MVP's constraints stay as files, or move into the documents DOC10 writes.
+- **needs:** GitHub as the home of the backlog (`meta-eigenomar` ST3), which includes the ecosystem's own cutover first and the backlog's backup. DOC10 is a planning need: the plan's direction moves into the vision before this plan retires.
+- **done when:** every open ticket's content is in its issue, and this file holds only the archive and the anchors. `project.yaml`'s `documents.plan` is `null` and `planning.source` names GitHub, the ecosystem's validator passes, nothing confidential is in any issue, since this repository is public, and the owner approved the cutover. bringing tickets up to the ecosystem's ticket standard (`meta-eigenomar` ST4) isn't part of it: each ticket follows it when it is picked up.
+
 ## log
 
+- 2026-11-27 · plan · added MIG10, in a new lane, at the owner's request: this repository's cutover to GitHub as the home of its backlog, the ecosystem's standard `meta-eigenomar` ST3, whose decisions were made that day. it needs ST3, so its issue waits as `blocked`.
 - 2026-11-26 · plan · renamed, since the ecosystem's lanes are numbered across its repositories: B4 from `B1`, M17–M21 from `M1`–`M5`, L25–L30 from `L1`–`L6`, DOC10 from `DOC1` and SCM10 from `SCM1`. their anchors, headings, index rows and issues changed with them, and the log keeps the ids it was written with.
 - 2026-11-20 · B1 · added the ecosystem's tab icon (shared decision SD5) to B1's checklist, at the owner's request, rather than a ticket of its own: the shell B1 builds is the first page the lab deploys. B1's size is unchanged.
 - 2026-11-18 · plan · added DOC1 and SCM1, in two new lanes, at the owner's request: this repository's adoption of the ecosystem's document standard and SCM strategy, which are designed in `meta-eigenomar`. each needs its standard, so its issue waits in the backlog.

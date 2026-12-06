@@ -2,7 +2,7 @@
 
 a 2D N-body sandbox for exploring gravitational interaction, orbits and numerical integration. users create bodies, adjust their initial conditions, and discover stable and unstable systems, with the energy drift and stability diagnostics in view. the simulation runs in C++20, compiled to WebAssembly for the browser and natively for tests and benchmarks, with no server. it is planned for `gravity.eigenomar.com`.
 
-nothing is built yet. this plan holds the bootstrap (B4), the MVP (M17–M21) phase 2 (L25–L30), the adoption of the ecosystem's standards (DOC10, SCM10, MIG10), and the shared decisions they rely on. the gravity engine is the third of three C++ labs, after `pathfinding_playground` and `signal_lab`, each in its own repository. it reuses the pathfinding playground's bootstrap approach, not its code. work across the three, such as their release order or a library they might later share, is coordinated in the ecosystem, not planned here.
+nothing is built yet. this plan holds the bootstrap (B4), the MVP (M17–M21) phase 2 (L25–L30 and L33), the adoption of the ecosystem's standards (DOC10, SCM10, MIG10), and the shared decisions they rely on. the gravity engine is the third of three C++ labs, after `pathfinding_playground` and `signal_lab`, each in its own repository. it reuses the pathfinding playground's bootstrap approach, not its code. work across the three, such as their release order or a library they might later share, is coordinated in the ecosystem, not planned here.
 
 ## how this plan works
 
@@ -76,6 +76,7 @@ every app under eigenomar.com shows the same tab icon, eigenomar.com's lambda wi
 | [L28](#l28) | orbital elements, barycenters and further diagnostics | m | M21 | todo |
 | [L29](#l29) | high-density rendering, saved scenes and shareable configuration links | l | M21 | todo |
 | [L30](#l30) | optional 3D mode | tbd | L25–L29 | todo |
+| [L33](#l33) | the lessons behind the lab's C++ | s | M21, `modern_cpp_course` S7 | todo |
 | [DOC10](#doc10) | the lab's documents | tbd | `meta-eigenomar` ST1 | todo |
 | [SCM10](#scm10) | the ecosystem's SCM strategy | tbd | `meta-eigenomar` ST2 | todo |
 | [MIG10](#mig10) | the backlog moves into GitHub issues | xs | `meta-eigenomar` ST3 | todo |
@@ -262,6 +263,15 @@ not MVP. it starts once the MVP is released ([M21](#m21)): accelerated N-body so
 - **needs:** L25–L29, as the 2D experience's completion.
 - **done when:** the 3D mode runs the same engine's tests in three dimensions, keeps every MVP control and diagnostic, and the 2D mode stays the default.
 
+<a id="l33"></a>
+
+### L33 · the lessons behind the lab's C++
+
+- **do:** link the lessons of the modern C++ course at `cpp.eigenomar.com` that explain the C++ this lab's engine is built with, such as RAII and ownership, `const` correctness and `std::span`, from the README and the app's about panel. pick a short list from the engine as released, each lesson with a line on where the lab uses it, and link each by its stable address, `https://cpp.eigenomar.com/lesson/<id>/`, which `modern_cpp_course` S7 adds. the course links back to the lab from those lessons in its own ticket, `modern_cpp_course` S8, which reads this ticket's result for the list.
+- **needs:** M21, and the course's stable lesson addresses, `modern_cpp_course` S7.
+- **done when:** the README and the about panel list the same lessons, each with its line, and each link opens its lesson at `cpp.eigenomar.com`. the result lists the lessons' ids. the app's checks pass, and CI passes on `main`.
+- **out of scope:** teaching C++ in the lab beyond its one-line notes. it isn't part of the 2D experience [L30](#l30) waits for.
+
 ## ecosystem standards
 
 the ecosystem's contract, in `meta-eigenomar`, is adding two standards that every repository adopts: the documents each one keeps, and how each one manages its source and delivers it. DOC10 and SCM10 adopt them here, each once its standard is designed. until then, their issues stay in the backlog. neither needs B4, and B4 needs neither.
@@ -294,6 +304,7 @@ a third standard, `meta-eigenomar` ST3, makes GitHub's issues the home of every 
 
 ## log
 
+- 2026-12-06 · plan · added L33, from the owner's idea: "links between the modern C++ labs (`pathfinding_playground`, `signal_lab`, `gravity_engine`) and `modern_cpp_course`: a lesson can point to a lab that applies it, and a lab's documentation to the lessons behind its C++." it links the lessons behind the engine's C++ once the MVP is released, by the course's stable lesson addresses (`modern_cpp_course` S7), and the course links back from them (`modern_cpp_course` S8). it needs M21 and S7, so its issue, #16, waits as `blocked`.
 - 2026-11-27 · plan · added MIG10, in a new lane, at the owner's request: this repository's cutover to GitHub as the home of its backlog, the ecosystem's standard `meta-eigenomar` ST3, whose decisions were made that day. it needs ST3, so its issue waits as `blocked`.
 - 2026-11-26 · plan · renamed, since the ecosystem's lanes are numbered across its repositories: B4 from `B1`, M17–M21 from `M1`–`M5`, L25–L30 from `L1`–`L6`, DOC10 from `DOC1` and SCM10 from `SCM1`. their anchors, headings, index rows and issues changed with them, and the log keeps the ids it was written with.
 - 2026-11-20 · B1 · added the ecosystem's tab icon (shared decision SD5) to B1's checklist, at the owner's request, rather than a ticket of its own: the shell B1 builds is the first page the lab deploys. B1's size is unchanged.
